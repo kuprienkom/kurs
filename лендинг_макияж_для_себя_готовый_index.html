@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Онлайн‑курс «Макияж для себя» — визаж и прически</title>
+  <meta name="description" content="Авторский онлайн‑курс из 3 уроков: дневной нюд, вечерний акцент, укладка волн. Чек‑листы, список косметички, разбор оттенков. Старт каждую неделю." />
+  <meta property="og:title" content="Онлайн‑курс «Макияж для себя»" />
+  <meta property="og:description" content="3 урока, чек‑листы и гайды по косметичке. Научим делать макияж и простую укладку самой." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.pexels.com/photos/32651782/pexels-photo-32651782.jpeg?auto=compress&cs=tinysrgb&w=1200" />
+  <meta name="theme-color" content="#faf6f4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fffdfc;           /* фон страницы (молочный) */
+      --ink:#1b1b1f;          /* основной текст */
+      --muted:#6e6e73;        /* вторичный текст */
+      --accent:#e8b6b2;       /* пудрово‑розовый */
+      --accent-2:#f5d9d7;     /* светлый розовый */
+      --card:#ffffff;         /* карточки */
+      --shadow:0 10px 30px rgba(17,17,19,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    .container{max-width:1140px;margin:0 auto;padding:0 20px}
+    .btn{display:inline-flex;gap:10px;align-items:center;justify-content:center;padding:14px 20px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:1px solid #e7c7c4;box-shadow:var(--shadow);text-decoration:none;color:#2a1f1f;font-weight:700}
+    .btn.secondary{background:#fff;border-color:#eee}
+
+    /* Header */
+    header{position:sticky;top:0;backdrop-filter:saturate(1.2) blur(8px);background:rgba(255,253,252,.7);border-bottom:1px solid #f1e9e8;z-index:20}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}
+    .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(232,182,178,.25)}
+    .nav a{font-weight:600;text-decoration:none;margin:0 10px;color:#3a3332}
+    .menu{display:flex;align-items:center;gap:10px}
+
+    /* Hero */
+    .hero{position:relative;isolation:isolate}
+    .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;padding:56px 0}
+    .hero .tag{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid #f1e9e8;box-shadow:var(--shadow);font-weight:600;color:#775d5c}
+    .hero h1{font-size:44px;line-height:1.05;margin:18px 0 12px}
+    .hero p{color:var(--muted);font-size:18px;max-width:52ch}
+    .hero .cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+    .hero-visual{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);}
+    .hero-visual::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 80% 20%,rgba(232,182,178,.35),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.0));mix-blend:soft-light}
+
+    /* Sections */
+    section{padding:64px 0}
+    .section-title{font-size:32px;margin:0 0 22px}
+    .lead{color:var(--muted)}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+
+    .card{background:var(--card);border:1px solid #f0e7e5;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .card .body{padding:18px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid #efe4e2;color:#7b6663;font-weight:600}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .price{font-size:36px;font-weight:800}
+    .feat{color:#554a49}
+    .pricing .card{position:relative}
+    .badge{position:absolute;top:12px;right:12px;background:#1b1b1f;color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+    .gallery img, .gallery picture{border-radius:16px;box-shadow:var(--shadow)}
+
+    /* FAQ */
+    details{background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 16px}
+    summary{cursor:pointer;font-weight:700}
+    details+details{margin-top:10px}
+
+    /* Footer */
+    footer{padding:40px 0 60px;border-top:1px solid #f1e9e8;color:#6c5c5b}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .wrap{grid-template-columns:1fr;gap:24px}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .pricing{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> Makeup Studio</div>
+      <nav class="menu">
+        <a href="#program">Программа</a>
+        <a href="#inside">Что внутри</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn" href="#signup">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container wrap">
+        <div>
+          <span class="tag">Новый поток каждую неделю</span>
+          <h1>Онлайн‑курс «Макияж для себя»</h1>
+          <p>3 компактных урока: <b>дневной нюд</b>, <b>вечерний акцент</b> и <b>быстрые волны/укладка</b>. Подходит для уровня «с нуля». Чек‑листы, список косметички и обратная связь в чате.</p>
+          <div class="cta">
+            <a class="btn" id="signup" href="https://t.me/your_beauty_bot" target="_blank" rel="noopener">Записаться в Telegram</a>
+            <a class="btn secondary" href="#program">Смотреть программу</a>
+          </div>
+          <p class="lead" style="margin-top:10px">Есть офлайн‑уроки в студии. Онлайн — для любого города/часового пояса.</p>
+        </div>
+        <div class="hero-visual">
+          <picture>
+            <source srcset="https://images.pexels.com/photos/32651782/pexels-photo-32651782.jpeg?auto=compress&cs=tinysrgb&w=1200" type="image/jpeg" />
+            <img alt="Портрет с естественным макияжем" src="https://images.pexels.com/photos/32651782/pexels-photo-32651782.jpeg?auto=compress&cs=tinysrgb&w=1000" loading="eager" />
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">Кому подойдёт</h2>
+        <div class="grid-3">
+          <div class="card"><div class="body"><span class="pill">Начинающим</span><p>Никогда не красились или боитесь «переборщить» — соберём базовый нюд за 10–15 минут.</p></div></div>
+          <div class="card"><div class="body"><span class="pill">Занятым</span><p>Покажем быстрые алгоритмы на работу/учёбу и как <nobr>«освежить»</nobr> лицо без тяжёлой базы.</p></div></div>
+          <div class="card"><div class="body"><span class="pill">На событие</span><p>Разберём вечерний акцент на глаза/губы, стойкость и нюансы для фото.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <section id="program">
+      <div class="container">
+        <h2 class="section-title">Программа курса · 3 урока</h2>
+        <p class="lead">Каждый урок — 35–60 минут + конспект и список продуктов‑замен по бюджету.</p>
+        <div class="grid-3">
+          <article class="card">
+            <img alt="Нюдовый дневной макияж" src="https://images.pexels.com/photos/28942255/pexels-photo-28942255.jpeg?auto=compress&cs=tinysrgb&w=1200"/>
+            <div class="body">
+              <h3>1) Дневной нюд «без макияжа»</h3>
+              <p>Подготовка кожи, лёгкая база, коррекция, брови, схема тушёвки и свежие губы.</p>
+              <div class="cta"><button class="btn" data-video="https://www.youtube.com/embed/CHmmniBwdus?rel=0&modestbranding=1">Смотреть фрагмент</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <img alt="Вечерний акцент" src="https://images.pexels.com/photos/12245778/pexels-photo-12245778.jpeg?auto=compress&cs=tinysrgb&w=1200"/>
+            <div class="body">
+              <h3>2) Вечерний акцент</h3>
+              <p>Смоки/стрелки на разный тип века, фиксация, стойкость и «переносимость» оттенков.</p>
+              <div class="cta"><button class="btn" data-video="https://www.youtube.com/embed/UFAINO7iZmw?rel=0&modestbranding=1">Смотреть фрагмент</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <img alt="Мягкие волны и укладка" src="https://images.pexels.com/photos/31552021/pexels-photo-31552021.jpeg?auto=compress&cs=tinysrgb&w=1200"/>
+            <div class="body">
+              <h3>3) Быстрые волны/укладка</h3>
+              <p>Безопасная работа с плойкой/утюжком, 10‑минутные мягкие волны, фиксация и блеск.</p>
+              <div class="cta"><button class="btn" data-video="https://www.youtube.com/embed/Ah_EuGPXHhQ?rel=0&modestbranding=1">Смотреть фрагмент</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSIDE -->
+    <section id="inside">
+      <div class="container">
+        <h2 class="section-title">Что внутри</h2>
+        <div class="grid-3">
+          <div class="card"><div class="body"><h3>Чек‑листы и конспекты</h3><p>PDF‑шпаргалки по каждому уроку: шаги, схемы растушёвки, как сочетать текстуры.</p></div></div>
+          <div class="card"><div class="body"><h3>Список косметички</h3><p>Гайды: <nobr>«минимум‑набор»</nobr> и «расширенный». Для каждого продукта — 3–5 бюджет/средний/люкс альтернатив.</p></div></div>
+          <div class="card"><div class="body"><h3>Обратная связь</h3><p>Чат с разбором домашних заданий: присылаете фото/видео — получаете комментарии и правки.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">Эстетика курса</h2>
+        <div class="gallery">
+          <picture>
+            <source srcset="https://images.pexels.com/photos/34567763/pexels-photo-34567763.jpeg?auto=compress&cs=tinysrgb&w=1200" type="image/jpeg" />
+            <img alt="Флэтлей косметики в розовой гамме" src="https://images.pexels.com/photos/34567763/pexels-photo-34567763.jpeg?auto=compress&cs=tinysrgb&w=1000" />
+          </picture>
+          <picture>
+            <source srcset="https://images.pexels.com/photos/31552021/pexels-photo-31552021.jpeg?auto=compress&cs=tinysrgb&w=1200" type="image/jpeg" />
+            <img alt="Скин‑кейр и аксессуары" src="https://images.pexels.com/photos/31552021/pexels-photo-31552021.jpeg?auto=compress&cs=tinysrgb&w=1000" />
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <h2 class="section-title">Тарифы</h2>
+        <div class="pricing">
+          <div class="card">
+            <div class="body">
+              <h3>Lite</h3>
+              <div class="price">3 490 ₽</div>
+              <ul class="feat">
+                <li>Доступ к 3 урокам на 3 месяца</li>
+                <li>PDF‑чек‑листы</li>
+                <li>Список косметички</li>
+              </ul>
+              <a class="btn" href="https://t.me/your_beauty_bot" target="_blank">Выбрать</a>
+            </div>
+          </div>
+          <div class="card">
+            <span class="badge">рекомендовано</span>
+            <div class="body">
+              <h3>Standard</h3>
+              <div class="price">5 990 ₽</div>
+              <ul class="feat">
+                <li>Доступ на 12 месяцев</li>
+                <li>Домашние задания 1 раз/нед.</li>
+                <li>Обратная связь в чате</li>
+              </ul>
+              <a class="btn" href="https://t.me/your_beauty_bot" target="_blank">Выбрать</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="body">
+              <h3>Pro</h3>
+              <div class="price">9 990 ₽</div>
+              <ul class="feat">
+                <li>Всё из Standard</li>
+                <li>Личный созвон 45 мин</li>
+                <li>Подбор оттенков под вас</li>
+              </ul>
+              <a class="btn" href="https://t.me/your_beauty_bot" target="_blank">Выбрать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">Вопросы</h2>
+        <div class="grid-2">
+          <div>
+            <details open>
+              <summary>Как и где смотреть?</summary>
+              <p>Сразу после оплаты вы получаете ссылку с доступом. Смотреть можно с телефона и компьютера. Материалы — в личном кабинете/чате.</p>
+            </details>
+            <details>
+              <summary>Что, если нет такой косметики?</summary>
+              <p>В гайдах есть 3–5 альтернатив для каждого продукта: бюджет/мид/люкс. Подберём замену под ваш тон и тип кожи.</p>
+            </details>
+            <details>
+              <summary>Я из другого города. Подойдёт?</summary>
+              <p>Да — весь курс онлайн, разборы в чате асинхронно. Временные зоны не мешают.</p>
+            </details>
+          </div>
+          <div>
+            <details>
+              <summary>Можно ли в подарок?</summary>
+              <p>Да, оформим красивый сертификат и персональную ссылку для доступа.</p>
+            </details>
+            <details>
+              <summary>Сколько хранится доступ?</summary>
+              <p>Lite — 3 месяца, Standard/Pro — 12 месяцев с моментальной выдачей всех PDF.</p>
+            </details>
+            <details>
+              <summary>Есть офлайн?</summary>
+              <p>Да, в студии по записи. Напишите в Telegram, подберём дату.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <h3 style="margin:0 0 8px">Связаться</h3>
+          <p class="lead">Telegram: <a href="https://t.me/your_beauty_bot" target="_blank">@your_beauty_bot</a> · Instagram · VK</p>
+          <p class="lead">© 2025 Makeup Studio · Фото/видео: Pexels/YouTube (встраивание).</p>
+        </div>
+        <div>
+          <p class="lead">Нажимая «Записаться», вы соглашаетесь с обработкой персональных данных и офертой.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight modal for video previews -->
+  <div id="modal" style="position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;padding:20px;z-index:50">
+    <div style="width:min(960px,100%);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)">
+      <iframe id="modal-frame" width="100%" height="100%" src="" title="Видео превью" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    // Открытие/закрытие превью видео
+    document.querySelectorAll('[data-video]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const url = btn.getAttribute('data-video');
+        const modal = document.getElementById('modal');
+        const frame = document.getElementById('modal-frame');
+        frame.src = url + (url.includes('?')?'&':'?') + 'autoplay=1';
+        modal.style.display = 'grid';
+      });
+    });
+    document.getElementById('modal').addEventListener('click', (e)=>{
+      if(e.target.id==='modal'){
+        e.currentTarget.style.display='none';
+        document.getElementById('modal-frame').src='';
+      }
+    });
+  </script>
+</body>
+</html>
